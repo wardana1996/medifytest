@@ -25,9 +25,19 @@ Route::get('/master-items', [App\Http\Controllers\MasterItemsController::class, 
 Route::get('/master-items/search', [App\Http\Controllers\MasterItemsController::class, 'search']);
 Route::get('/master-items/form/{method}/{id?}', [App\Http\Controllers\MasterItemsController::class, 'formView']);
 Route::post('/master-items/form/{method}/{id?}', [App\Http\Controllers\MasterItemsController::class, 'formSubmit']);
-
 Route::get('/master-items/view/{kode}', [App\Http\Controllers\MasterItemsController::class, 'singleView']);
 Route::get('/master-items/delete/{id}', [App\Http\Controllers\MasterItemsController::class, 'delete']);
-
-
 Route::get('/master-items/update-random-data', [App\Http\Controllers\MasterItemsController::class, 'updateRandomData']);
+
+
+Route::get('/category-items', [App\Http\Controllers\CategoryItemsController::class, 'index']);
+Route::get('/category-items/search', [App\Http\Controllers\CategoryItemsController::class, 'search']);
+Route::get('/category-items/form/{method}/{id?}', [App\Http\Controllers\CategoryItemsController::class, 'formView']);
+Route::post('/category-items/form/{method}/{id?}', [App\Http\Controllers\CategoryItemsController::class, 'formSubmit']);
+
+Route::get('/category-items/view/{kode}', [App\Http\Controllers\CategoryItemsController::class, 'singleView']);
+Route::get('/category-items/delete/{id}', [App\Http\Controllers\CategoryItemsController::class, 'delete']);
+Route::get('/category-items/update-random-data', [App\Http\Controllers\CategoryItemsController::class, 'updateRandomData']);
+
+Route::get('/master-items/print/{id}', [App\Http\Controllers\MasterItemsController::class, 'print'])->name('master-items.print');
+Route::get('/master-items/export-excel', [App\Http\Controllers\MasterItemsController::class, 'exportExcel']);

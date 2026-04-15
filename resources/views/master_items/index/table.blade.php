@@ -4,6 +4,8 @@
     <thead>
         <tr>
             <th>Kode</th>
+            <th>Nama Kategory</th>
+            <th>File</th>
             <th>Nama</th>
             <th>Jenis</th>
             <th>Harga Beli</th>

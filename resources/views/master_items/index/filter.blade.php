@@ -1,3 +1,4 @@
+<button class="btn btn-success" onclick="exportExcel()">Export Excel</button>
 <div id="filter-container">
     <h4>Filter</h4>
     <div class="row">
@@ -5,6 +6,12 @@
             <div class="form-group" id="filter-container">
                 <label>Kode</label>
                 <input type="text" class="form-control" id="filter-kode">
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-group" id="filter-container">
+                <label>Kategori</label>
+                <input type="text" class="form-control" id="filter-kategori">
             </div>
         </div>
         <div class="col-4">

@@ -1,4 +1,4 @@
-<form method="POST">
+<form method="POST" enctype="multipart/form-data">
     @csrf
     @if($method == 'edit')
     <div class="form-group">
@@ -12,9 +12,36 @@
         <input type="text" class="form-control" name="nama" required  value="{{$item->nama ?? ''}}">
     </div>
 
-    <div class="form-group">
+    @php 
+    $selectedCategory = isset($item->id_category) ? $item->id_category : ''; 
+    @endphp
+
+    <div class="form-group mb-2">
+        <label>Kategori</label>
+        <select class="form-control" name="id_category" required>
+            <option value="">-- Pilih Kategori --</option>
+            @foreach($categories as $cat)
+                <option value="{{ $cat->id }}"
+                    {{ $selectedCategory == $cat->id ? 'selected' : '' }}>
+                    {{ $cat->nama }}
+                </option>
+            @endforeach
+        </select>
+    </div>
+
+    <div class="form-group mb-2">
         <label>Harga Beli</label>
         <input type="number" class="form-control" name="harga_beli" required  value="{{$item->harga_beli ?? ''}}">
+    </div>
+
+    <div class="form-group">
+       <img id="previewImage" 
+            src="{{ isset($item->photo) ? asset('uploads/images/'.$item->photo) : '' }}" 
+            alt="Preview" 
+            style="max-width: 200px; display: {{ isset($item->photo) ? 'block' : 'none' }};">
+        <label>Foto</label>
+        <br>
+        <input type="file" class="form-control" name="photo" id="photoInput" accept="image/*">
     </div>
 
     <div class="form-group">
@@ -51,3 +78,21 @@
     <button class="btn btn-primary mt-3">Submit</button>
 
 </form>
+
+<script>
+document.getElementById('photoInput').addEventListener('change', function(event) {
+    const file = event.target.files[0];
+    const preview = document.getElementById('previewImage');
+
+    if (file) {
+        const reader = new FileReader();
+
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            preview.style.display = 'block';
+        }
+
+        reader.readAsDataURL(file);
+    }
+});
+</script>
